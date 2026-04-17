@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>El Portal de las Flores - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "surface": "#f9f9f9",
+                    "inverse-surface": "#2f3131",
+                    "secondary-fixed-dim": "#78dc77",
+                    "on-secondary-fixed": "#002204",
+                    "on-surface": "#1a1c1c",
+                    "on-secondary-container": "#00731e",
+                    "surface-dim": "#dadada",
+                    "primary-fixed-dim": "#9ecaff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary-container": "#a05e00",
+                    "tertiary": "#7e4900",
+                    "inverse-primary": "#9ecaff",
+                    "on-primary-fixed-variant": "#00497c",
+                    "surface-container-high": "#e8e8e8",
+                    "outline-variant": "#c0c7d3",
+                    "secondary": "#006e1c",
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e2e2e2",
+                    "on-primary-fixed": "#001d36",
+                    "background": "#f9f9f9",
+                    "on-surface-variant": "#404751",
+                    "on-secondary-fixed-variant": "#005313",
+                    "on-background": "#1a1c1c",
+                    "primary-fixed": "#d1e4ff",
+                    "on-primary-container": "#eaf1ff",
+                    "surface-bright": "#f9f9f9",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdcbe",
+                    "primary-container": "#0071bc",
+                    "on-tertiary-fixed": "#2c1600",
+                    "outline": "#717882",
+                    "secondary-fixed": "#94f990",
+                    "secondary-container": "#91f78e",
+                    "surface-tint": "#0061a3",
+                    "on-tertiary-container": "#ffeee2",
+                    "on-tertiary-fixed-variant": "#693c00",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#eeeeee",
+                    "surface-container-low": "#f3f3f3",
+                    "error": "#ba1a1a",
+                    "primary": "#005894",
+                    "tertiary-fixed-dim": "#ffb870",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .display-font { font-family: 'Manrope', sans-serif; }
+        .tonal-shift { transition: background-color 0.3s ease; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased pb-24 md:pb-0 md:pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)]">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<img alt="El Portal de las Flores Logo" class="h-10 w-10 object-contain" data-alt="Stylized vibrant floral logo with geometric petals in shades of blue, orange, and green for a real estate project" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0Nmi_y9FDZcDNU_-M0fFIm8M8KLOnXyhj42K9IHJZwWdHyw5DzyUz0c845u7qRSF3dyC8vKgjrA4NdqNQyeRMBQsQS9Sdx00S9ZEkT1uiY8Mgif0UVPBdxe8wqlw50CS2_fGV7b6j0dk8qfcjmXcPOZ7AoebKhZ6LGWNvYwx6lPnznAVj8INrLRhp6pwpv0PTfRoJ0lde3Tw5SrJbJnNNb7dM6V7YKChhSIRMeZxpplu5yFHv53-2I2JpnatOIEQeg8Y5YCQKiOk"/>
+<span class="text-xl font-extrabold bg-gradient-to-r from-sky-800 to-sky-600 bg-clip-text text-transparent font-headline tracking-tight">El Portal de las Flores</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sky-700 font-bold border-b-2 border-sky-700 py-1 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-500 font-medium hover:bg-sky-50 transition-colors px-3 py-1 rounded-lg" href="#">Analytics</a>
+<a class="text-slate-500 font-medium hover:bg-sky-50 transition-colors px-3 py-1 rounded-lg" href="#">Filters</a>
+<a class="text-slate-500 font-medium hover:bg-sky-50 transition-colors px-3 py-1 rounded-lg" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-sky-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold shadow-sm">
+                    JD
+                </div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8 mt-16 md:mt-4">
+<!-- Hero Section Title -->
+<div class="mb-10">
+<h1 class="text-3xl font-extrabold text-on-surface tracking-tight font-headline">Panel de Control</h1>
+<p class="text-on-surface-variant font-medium mt-1">Resumen ejecutivo del rendimiento inmobiliario</p>
+</div>
+<!-- Top KPIs Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- KPI Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)] relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-semibold text-sm uppercase tracking-wider font-label">Ingresos Representativos</span>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<div class="flex flex-col">
+<span class="text-4xl font-extrabold text-on-surface font-headline tracking-tighter">$4.5M</span>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-secondary-container text-on-secondary-container text-xs font-bold px-2 py-0.5 rounded-full">High</span>
+<span class="text-on-surface-variant text-xs font-medium">vs. mes anterior</span>
+</div>
+</div>
+</div>
+<!-- KPI Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)] relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-semibold text-sm uppercase tracking-wider font-label">Canal Frecuente</span>
+<span class="material-symbols-outlined text-tertiary">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="text-3xl font-extrabold text-on-surface font-headline tracking-tight">Redes Sociales</span>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold px-2 py-0.5 rounded-full">+12%</span>
+<span class="text-on-surface-variant text-xs font-medium">Crecimiento orgánico</span>
+</div>
+</div>
+</div>
+<!-- KPI Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)] relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-semibold text-sm uppercase tracking-wider font-label">Estado del Cliente</span>
+<span class="material-symbols-outlined text-secondary">person_check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-4xl font-extrabold text-on-surface font-headline tracking-tighter">85% Activo</span>
+<div class="flex items-center gap-2 mt-2">
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Charts Section -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+<!-- Q1: Bar chart - Nivel de Ingresos -->
+<div class="md:col-span-8 bg-surface-container-lowest p-8 rounded-2xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)]">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-bold font-headline">Nivel de Ingresos</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-medium text-on-surface-variant">Ventas</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="text-xs font-medium text-on-surface-variant">Proyecciones</span>
+</div>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-2">
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-lg relative h-[40%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[80%]"></div>
+</div>
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Ene</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-lg relative h-[65%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[90%]"></div>
+</div>
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Feb</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-lg relative h-[50%]">
+<div class="absolute bottom-0 w-full bg-tertiary rounded-t-lg h-[100%]"></div>
+</div>
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Mar</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-lg relative h-[85%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[95%]"></div>
+</div>
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Abr</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-lg relative h-[70%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[85%]"></div>
+</div>
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">May</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-lg relative h-[95%]">
+<div class="absolute bottom-0 w-full bg-tertiary rounded-t-lg h-[90%]"></div>
+</div>
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Jun</span>
+</div>
+</div>
+</div>
+<!-- Q2: Pie Chart - Canal Frecuente -->
+<div class="md:col-span-4 bg-surface-container-lowest p-8 rounded-2xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)] flex flex-col">
+<h3 class="text-xl font-bold font-headline mb-8">Canal más Frecuente</h3>
+<div class="flex-1 flex flex-col items-center justify-center relative">
+<div class="w-48 h-48 rounded-full border-[16px] border-primary-container relative flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border-[16px] border-tertiary border-t-transparent border-l-transparent -rotate-45"></div>
+<div class="absolute inset-0 rounded-full border-[16px] border-secondary border-b-transparent border-r-transparent rotate-90"></div>
+<div class="flex flex-col items-center">
+<span class="text-2xl font-bold text-on-surface">58%</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Digital</span>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-2 w-full">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-xs font-medium">RRSS</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-xs font-medium">Referidos</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-medium">Web</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-xs font-medium">Otros</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Q3: Vertical Bar Chart - Subsidios -->
+<div class="md:col-span-4 bg-surface-container-lowest p-8 rounded-2xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)]">
+<h3 class="text-xl font-bold font-headline mb-8">Clientes con Subsidio</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-semibold text-on-surface">Con Subsidio</span>
+<span class="text-sm font-bold text-secondary">62%</span>
+</div>
+<div class="h-4 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[62%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-semibold text-on-surface">Sin Subsidio</span>
+<span class="text-sm font-bold text-tertiary-container">38%</span>
+</div>
+<div class="h-4 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[38%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-12 p-4 bg-surface-container-low rounded-xl">
+<p class="text-xs text-on-surface-variant italic">"La mayoría de los prospectos califican para programas de vivienda de interés social."</p>
+</div>
+</div>
+<!-- Q4: Line Chart - Financiación -->
+<div class="md:col-span-8 bg-surface-container-lowest p-8 rounded-2xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)] relative overflow-hidden">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-bold font-headline">Requerimiento de Financiación</h3>
+<div class="px-3 py-1 bg-primary-container/10 rounded-lg text-primary text-xs font-bold">Semestral</div>
+</div>
+<div class="h-64 w-full relative">
+<!-- SVG for Line Chart Curve -->
+<svg class="w-full h-full stroke-primary fill-none" preserveaspectratio="none" viewbox="0 0 800 200">
+<path d="M0,150 C100,160 200,80 300,100 C400,120 500,40 600,60 C700,80 800,20 800,20" stroke-linecap="round" stroke-width="4"></path>
+<path d="M0,150 C100,160 200,80 300,100 C400,120 500,40 600,60 C700,80 800,20 800,20 L800,200 L0,200 Z" fill="url(#grad1)" opacity="0.1" stroke-width="0"></path>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:var(--primary);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:white;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Horizontal Ghost Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="w-full border-t border-outline-variant/15"></div>
+<div class="w-full border-t border-outline-variant/15"></div>
+<div class="w-full border-t border-outline-variant/15"></div>
+<div class="w-full border-t border-outline-variant/15"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Ene</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Mar</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">May</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Jul</span>
+</div>
+</div>
+<!-- Q5: Donut Chart - Estado Cliente Detailed -->
+<div class="md:col-span-12 bg-surface-container-lowest p-8 rounded-2xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)]">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+<div class="flex flex-col">
+<h3 class="text-xl font-bold font-headline mb-2">Estado del Cliente</h3>
+<p class="text-on-surface-variant text-sm">Distribución de clientes según su estado de vinculación actual.</p>
+</div>
+<div class="flex justify-center relative">
+<div class="w-40 h-40 rounded-full border-[12px] border-surface-container relative flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border-[12px] border-secondary border-t-transparent border-l-transparent rotate-[15deg]"></div>
+<div class="absolute inset-0 rounded-full border-[12px] border-tertiary-container border-b-transparent border-r-transparent border-l-transparent rotate-[190deg]"></div>
+<div class="flex flex-col items-center">
+<span class="text-sm font-bold text-on-surface">Ventas</span>
+<span class="text-xs text-on-surface-variant">2024</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-surface rounded-xl">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-sm font-semibold">Activo</span>
+</div>
+<span class="text-sm font-bold">85%</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface rounded-xl">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+<span class="text-sm font-semibold">Pendiente</span>
+</div>
+<span class="text-sm font-bold">10%</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface rounded-xl">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-surface-container-highest"></span>
+<span class="text-sm font-semibold">Inactivo</span>
+</div>
+<span class="text-sm font-bold">5%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-t-3xl shadow-[0px_-12px_32px_rgba(26,28,28,0.08)] border-t border-slate-100 z-50">
+<button class="flex flex-col items-center justify-center text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-900/40 rounded-xl px-4 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-sky-600 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider mt-1">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-sky-600 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider mt-1">Filters</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-sky-600 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider mt-1">Settings</span>
+</button>
+</nav>
+</body></html>
